@@ -1,0 +1,23 @@
+﻿@model MVCWithEFCF1.Models.Product
+
+@{
+    ViewBag.Title = "DisplayProduct";
+}
+
+<h2 style="text-align:center;background-color:yellowgreen;color:orangered">Product Details</h2>
+<div>
+    <h3>@Html.DisplayFor(model => model.ProductName)</h3>
+    <p>Price: @Html.DisplayFor(model => model.UnitPrice)</p>
+    <p>Category: @Html.DisplayFor(model => model.Category.CategoryName)</p>
+    <p>
+        @if (Model.ProductImage != null)
+        {
+            <img src="/Uploads/@Model.ProductImageName" alt="Product Image" width="200" />
+        }
+    </p>
+    <p>
+        @Html.ActionLink("Back to Products", "DisplayProducts")
+    </p>
+</div>
+
+
